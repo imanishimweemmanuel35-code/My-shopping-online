@@ -1,0 +1,67 @@
+DATABASE LINKAGE STATUS - E-SHOPPING WEBSITE
+==============================================
+
+Database Name: eshopping
+Config File: config.php
+
+✓ VERIFIED COMPONENTS:
+----------------------
+
+1. config.php
+   - Database: eshopping
+   - Host: localhost
+   - User: root
+   - All PHP files use this config
+
+2. login.php
+   - ✓ FIXED - Now uses config.php
+   - Uses 'users' table correctly
+   - Password verification working
+
+3. register.php
+   - ✓ Uses config.php
+   - Inserts into 'users' table
+
+4. products.php
+   - ✓ Uses config.php
+   - Queries 'products' and 'users' tables
+
+5. Admin Dashboard (admin/dashboard.php)
+   - ✓ Uses config.php
+   - Queries: users, products, orders
+
+6. Seller Dashboard (seller/dashboard.php)
+   - ✓ Uses config.php
+   - Queries: products table
+   - Inserts products with image upload
+
+7. Customer Dashboard (customer/dashboard.php)
+   - ✓ Uses config.php
+   - Queries: orders table
+
+8. Cart Handler (cart_handler.php)
+   - ✓ Uses config.php
+   - Ready for 'cart' table
+
+DATABASE TABLES IN complete_database.sql:
+-----------------------------------------
+✓ users - All user accounts
+✓ products - Product listings
+✓ orders - Customer orders
+✓ order_items - Order details
+✓ comments - Product reviews
+✓ cart - Shopping cart
+✓ categories - Product categories
+
+ALL COMPONENTS ARE PROPERLY LINKED!
+===================================
+
+To verify:
+1. Import complete_database.sql in phpMyAdmin
+2. Run: http://localhost/eshopping/verify_database.php
+3. Run: http://localhost/eshopping/test_connection.php
+
+Default Accounts:
+- Admin: admin@eshopping.com / admin123
+- Seller: seller@test.com / seller123
+- Customer: customer@test.com / customer123
