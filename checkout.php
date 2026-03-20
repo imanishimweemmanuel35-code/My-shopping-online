@@ -324,7 +324,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
                             <div style="background: linear-gradient(135deg, #238636 0%, #2ea043 100%); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; text-align: center;">
                                 <p style="color: white; font-size: 0.9rem; margin-bottom: 0.5rem;">Send payment to:</p>
                                 <h3 style="color: white; font-size: 2rem; margin: 0.5rem 0; letter-spacing: 2px;">0798662172</h3>
-                                <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;">E-Shopping Official Number</p>
+                                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; font-weight: bold;">Manishimwe Emmanuel</p>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem;">Mobile Money Account</p>
                             </div>
                             
                             <div style="background: #0d1117; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
@@ -332,7 +333,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
                                 <ol style="color: #8b949e; padding-left: 1.5rem; line-height: 1.8;">
                                     <li>Open your mobile money app</li>
                                     <li>Select "Send Money"</li>
-                                    <li>Enter: <strong style="color: #3fb950;">0798662172</strong></li>
+                                    <li>Enter Number: <strong style="color: #3fb950;">0798662172</strong></li>
+                                    <li>Recipient: <strong style="color: #3fb950;">Manishimwe Emmanuel</strong></li>
                                     <li>Enter the amount shown below</li>
                                     <li>Complete the transaction</li>
                                     <li>Save your transaction reference</li>
@@ -354,6 +356,53 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
                         </div>
                     </div>
 
+                    <label class="payment-option" onclick="showPaymentForm('momopay')">
+                        <input type="radio" name="payment_method" value="MoMo Pay">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-info">
+                            <strong>MoMo Pay</strong>
+                            <span>Pay via MoMo Pay account</span>
+                        </div>
+                    </label>
+                    <div id="momopay-form" class="payment-form-details">
+                        <div style="padding: 1.5rem; background: #161b22; border-radius: 8px; border: 1px solid #30363d;">
+                            <h4 style="color: #c9d1d9; margin-bottom: 1rem;">💳 MoMo Pay Payment</h4>
+                            
+                            <div style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; text-align: center;">
+                                <p style="color: white; font-size: 0.9rem; margin-bottom: 0.5rem;">Send payment to:</p>
+                                <h3 style="color: white; font-size: 2rem; margin: 0.5rem 0; letter-spacing: 2px;">1236765</h3>
+                                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; font-weight: bold;">Emmanuel</p>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem;">MoMo Pay Code</p>
+                            </div>
+                            
+                            <div style="background: #0d1117; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                                <h5 style="color: #58a6ff; margin-bottom: 0.8rem;">How to Pay:</h5>
+                                <ol style="color: #8b949e; padding-left: 1.5rem; line-height: 1.8;">
+                                    <li>Open your MoMo Pay app</li>
+                                    <li>Select "Send Money"</li>
+                                    <li>Enter Code: <strong style="color: #a78bfa;">1236765</strong></li>
+                                    <li>Recipient: <strong style="color: #a78bfa;">Emmanuel</strong></li>
+                                    <li>Enter the amount shown below</li>
+                                    <li>Complete the transaction</li>
+                                    <li>Save your transaction reference</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="product-form">
+                                <label>Your Phone Number (for confirmation):</label>
+                                <input type="tel" id="momopay-number" placeholder="e.g., 0712345678" style="width: 100%; padding: 0.8rem; background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; border-radius: 5px;">
+                                
+                                <label>Transaction Reference (after payment):</label>
+                                <input type="text" id="momopay-reference" placeholder="Enter transaction ID" style="width: 100%; padding: 0.8rem; background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; border-radius: 5px;">
+                                
+                                <p style="color: #8b949e; font-size: 0.9rem; margin-top: 1rem; padding: 0.8rem; background: rgba(139, 92, 246, 0.1); border-radius: 5px; border-left: 3px solid #8b5cf6;">
+                                    ⚠️ <strong style="color: #c9d1d9;">Important:</strong> Make payment before placing order<br>
+                                    ✓ Your order will be confirmed once payment is verified
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
                     <label class="payment-option" onclick="showPaymentForm('bank')">
                         <input type="radio" name="payment_method" value="Bank Transfer">
                         <div class="payment-icon">🏦</div>
@@ -367,8 +416,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
                             <h4 style="color: #c9d1d9; margin-bottom: 1rem;">Bank Transfer Instructions</h4>
                             <div style="background: #0d1117; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
                                 <p style="color: #8b949e; margin-bottom: 0.5rem;"><strong style="color: #c9d1d9;">Bank Name:</strong> E-Shopping Bank</p>
-                                <p style="color: #8b949e; margin-bottom: 0.5rem;"><strong style="color: #c9d1d9;">Account Name:</strong> E-Shopping Ltd</p>
-                                <p style="color: #8b949e; margin-bottom: 0.5rem;"><strong style="color: #c9d1d9;">Account Number:</strong> 1234567890</p>
+                                <p style="color: #8b949e; margin-bottom: 0.5rem;"><strong style="color: #c9d1d9;">Account Name:</strong> Manishimwe Emmanuel</p>
+                                <p style="color: #8b949e; margin-bottom: 0.5rem;"><strong style="color: #c9d1d9;">Account Number:</strong> 4025101286538</p>
                                 <p style="color: #8b949e;"><strong style="color: #c9d1d9;">Swift Code:</strong> ESHOPXXX</p>
                             </div>
                             <div class="product-form">
